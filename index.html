@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday Lokuu ❤️✨</title>
+    <style>
+        :root {
+            --bg: #0c090e;
+            --surface: #17121b;
+            --surface-soft: #211927;
+            --text: #faf6f9;
+            --muted: #b6aab8;
+            --rose: #ff758f;
+            --blush: #ffb3c1;
+            --border: rgba(255, 179, 193, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Warm romantic ambient light */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -140px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(255, 117, 143, 0.14) 0%, rgba(123, 44, 191, 0.06) 45%, transparent 72%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Lock Screen */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, #1d1226 0%, var(--bg) 75%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 50;
+        }
+
+        .lock-card {
+            width: 100%;
+            max-width: 340px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 34px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .lock-tag {
+            font-size: 0.72rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--blush);
+            margin-bottom: 8px;
+        }
+
+        .lock-card h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .lock-card p {
+            margin: 0 0 20px 0;
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        .pin-input {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            color: var(--text);
+            font-size: 1.25rem;
+            letter-spacing: 8px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 14px;
+            transition: border-color 0.25s ease;
+        }
+
+        .pin-input:focus {
+            border-color: var(--rose);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, var(--rose), #ff4d6d);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.96;
+        }
+
+        .error-text {
+            display: none;
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: #ff9aa9;
+        }
+
+        /* Main Container */
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 620px;
+            padding: 36px 20px 70px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Birthday Wish Header */
+        .wish-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px 24px;
+            text-align: left;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blush);
+            background: rgba(255, 117, 143, 0.12);
+            border: 1px solid rgba(255, 179, 193, 0.22);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .wish-box h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.95rem;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+
+        .wish-box h1 span {
+            color: var(--rose);
+        }
+
+        .wish-text {
+            margin: 0;
+            font-size: 0.96rem;
+            color: #ece4ec;
+        }
+
+        /* Days Counter */
+        .counter-box {
+            margin-top: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .counter-title {
+            font-size: 0.76rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .counter-note {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .counter-value {
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--blush);
+        }
+
+        /* Memories Section */
+        .section-label {
+            margin: 34px 0 14px 0;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+        }
+
+        .memory-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 117, 143, 0.4);
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .memory-cap {
+            padding: 12px 14px;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        /* Ending Letter Section */
+        .letter-card {
+            margin-top: 36px;
+            background: linear-gradient(180deg, var(--surface) 0%, #1b1320 100%);
+            border: 1px solid rgba(255, 179, 193, 0.25);
+            border-radius: 22px;
+            padding: 24px;
+            cursor: pointer;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .letter-card:hover {
+            border-color: rgba(255, 117, 143, 0.55);
+            transform: translateY(-2px);
+        }
+
+        .letter-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .letter-heading {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--blush);
+        }
+
+        .letter-sub {
+            margin: 3px 0 0 0;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .letter-action {
+            font-size: 0.82rem;
+            color: var(--rose);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .letter-body {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: left;
+            font-size: 0.95rem;
+            color: #f6eff5;
+            animation: gentleReveal 0.45s ease;
+        }
+
+        @keyframes gentleReveal {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter-body p {
+            margin: 0 0 14px 0;
+        }
+
+        .letter-sign {
+            margin-top: 18px !important;
+            margin-bottom: 0 !important;
+            color: var(--blush);
+            font-weight: 600;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lock Screen -->
+    <div id="lock-screen">
+        <div class="lock-card">
+            <div class="lock-tag">18th Birthday</div>
+            <h2>Just For You</h2>
+            <p>පොඩි PIN Enter karala ඇතුළට එන්න ❤️</p>
+            <input type="password" id="pin" class="pin-input" placeholder="••••" inputmode="numeric">
+            <button class="btn" onclick="unlock()">Open ✨</button>
+            <div class="error-text" id="err">PIN එක හරි නෑ, ආයේ try කරන්න.</div>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <main class="page" id="main-page">
+
+        <!-- Birthday Wish -->
+        <section class="wish-box">
+            <div class="pill">18 Years • February</div>
+            <h1>Happy 18th Birthday, <span>Lokuu🩶</span>❤️</h1>
+            <p class="wish-text">
+                Ada oyage 18 weni birthday eka yeah Yeahh.
+Dn loku akkaa kenek mge lokuu🎀🤍  Ehnm menna mgen wish ekk.Happy 18th birthday mage raththaran. Dura hitiyath hithata godak langin inna kenek thamai oya. Aluth awurudda lassanata, sathutin yanna kiyala wish karanawa. ❤️
+            </p>
+        </section>
+
+        <!-- Days Counter -->
+        <section class="counter-box">
+            <div>
+                <div class="counter-title">Days Together</div>
+                <div class="counter-note">දුර හිටියත්, හැම දවසකම ඔයා ළඟින්මයි</div>
+            </div>7
+            <div class="counter-value" id="days">0 days</div>
+        </section>
+
+        <!-- Memories -->
+        <div class="section-label">Little Memories</div>
+        <section class="gallery">
+            <div class="memory-card">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600" alt="Memory 1">
+                <div class="memory-cap">The start of us ❤️</div>
+            </div>
+            <div class="memory-card">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600" alt="Memory 2">
+                <div class="memory-cap">My favorite feeling ✨</div>
+            </div>
+            <div class="memory-card">
+                <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=600" alt="Memory 3">
+                <div class="memory-cap">Turning 18 today 🌸</div>
+            </div>
+        </section>
+
+        <!-- Ending Letter -->
+        <section class="letter-card" onclick="toggleLetter()">
+            <div class="letter-top">
+                <div>
+                    <h2 class="letter-heading">💌 A Little Letter For You</h2>
+                    <p class="letter-sub">අවසානයට ඔයා වෙනුවෙන් ලියපු පොඩි සටහනක්</p>
+                </div>
+                <span class="letter-action" id="letter-btn">Open</span>
+            </div>
+
+            <div class="letter-body" id="letter-body">
+                <p>  7777,</p>
+                <p>
+                    Appe Dn loku kellek  neda. Dn 18ii Mge lokutaa. Giyaparanam Iscolen hari hamba una Me para Ehmawath  na ne Lokuwa hambawenna . Kmk na thwa tika kalayakne. Oyata ma thma Mn  me Podi surprise Haduwe Oya kamthi weida dnne na eth Mt hithuna hinda try krala baluwa . Mn hithanwa oya mekata asa wei kiyla.Hri ehnm Hodata wada tika krgnn one harida . Ewagema parissmt inna Lokuu.oyt onema dekata mn innwa oyth ekk onemaaa dekataaa 
+
+                </p>
+                <p>
+                    Hamdama sthutin inna hinawela,Ethkota mamath Happy ekene inne matath happy ethkota,Issra hata ena hamam dawaskma oyge Dreams hama ekakma Achieve wenna mn Hadawthinma wish krnawa mhansi wena welawata hithata baral wena hama welawatama mn oyath ekk innwa kiyla Amthala krnn epaa haridaa💛🩶. 
+Appe  podi wa amathka une na hrida mt Eyatath kiynn mn wish kra kiyla Eyageth Hama dreams okkoma achieve krgnn mn wish krnwa . Happy birthday podii..🤍
+                </p>
+                Ayeth kiynne dennatama Subama suba upandinayak wewa Loku&Podi. & Hamadamath mn adareii❤️. Math ekk inna hamadama..
+                </p>
+                <p class="letter-sign">Forever your 💛</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- EDIT THESE TWO VALUES ---
+        const PIN = "1234";              // 👈 ඔයාගේ PIN එක
+        const START_DATE = "2025-02-25"; // 👈 පටන් ගත්ත දවස (YYYY-MM-DD)
+
+        const pinInput = document.getElementById("pin");
+        pinInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                unlock();
+            }
+        });
+
+        function unlock() {
+            const err = document.getElementById("err");
+            if (pinInput.value === PIN) {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("main-page").style.display = "block";
+                updateCounter();
+            } else {
+                err.style.display = "block";
+            }
+        }
+
+        function updateCounter() {
+            const start = new Date(START_DATE);
+            const today = new Date();
+            const diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+            const total = diffDays > 0 ? diffDays : 0;
+            document.getElementById("days").innerText = total + (total === 1 ? " day" : " days");
+        }
+
+        function toggleLetter() {
+            const body = document.getElementById("letter-body");
+            const btn = document.getElementById("letter-btn");
+            const opened = body.style.display === "block";
+            body.style.display = opened ? "none" : "block";
+            btn.innerText = opened ? "Open" : "Close";
+        }
+    </script>
+</body>
+</html>
