@@ -332,7 +332,39 @@
             color: var(--blush);
             font-weight: 600;
             text-align: right;
-        }
+        }@keyframes pageReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.page.reveal-anim {
+  animation: pageReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page.reveal-anim .wish-box {
+  animation: pageReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.page.reveal-anim .counter-box {
+  animation: pageReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.page.reveal-anim .gallery {
+  animation: pageReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.page.reveal-anim .letter-card {
+  animation: pageReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
     </style>
 </head>
 <body>
@@ -428,17 +460,28 @@ Appe  podi wa amathka une na hrida mt Eyatath kiynn mn wish kra kiyla Eyageth Ha
                 unlock();
             }
         });
+function unlock() {
+  const err = document.getElementById("err");
+  if (pinInput.value === PIN) {
+    const lock = document.getElementById("lock-screen");
+    const mainPage = document.getElementById("main-page");
 
-        function unlock() {
-            const err = document.getElementById("err");
-            if (pinInput.value === PIN) {
-                document.getElementById("lock-screen").style.display = "none";
-                document.getElementById("main-page").style.display = "block";
-                updateCounter();
-            } else {
-                err.style.display = "block";
-            }
-        }
+    if (lock) lock.style.display = "none";
+    if (mainPage) {
+      mainPage.style.display = "block";
+      mainPage.classList.remove("reveal-anim");
+      void mainPage.offsetWidth;
+      mainPage.classList.add("reveal-anim");
+    }
+    if (err) err.style.display = "none";
+    updateCounter();
+  } else {
+    if (err) err.style.display = "block";
+  }
+}
+
+            
+        
 
         function updateCounter() {
             const start = new Date(START_DATE);
